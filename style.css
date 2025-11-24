@@ -1,0 +1,428 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background-color: #0b1015;
+  color: #f5f5f5;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Sidebar */
+
+#sidebar {
+  width: 300px;
+  padding: 16px 14px;
+  background: #141920;
+  border-right: 1px solid #222833;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+}
+
+#sidebar h1 {
+  font-size: 18px;
+  margin: 0 0 4px 0;
+}
+
+#sidebar .description {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #c2c8d5;
+  margin: 0 0 4px 0;
+}
+
+.location-controls {
+  margin-top: 2px;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+#my-location-btn {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  border: 1px solid #3b82f6;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #e5f0ff;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+}
+
+#my-location-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+}
+
+.pin-filters {
+  display: flex;
+  gap: 6px;
+}
+
+#pin-search {
+  flex: 1.4;
+  padding: 5px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid #2f3748;
+  background: #10141b;
+  color: #e5e7eb;
+}
+
+#pin-search:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+#pin-category-filter {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid #2f3748;
+  background: #10141b;
+  color: #e5e7eb;
+}
+
+.pin-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.pin-list-header #clear-all {
+  border: 1px solid #394150;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: #1b212d;
+  color: #e2e8f0;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pin-list-header #clear-all:hover {
+  background: #242c3b;
+}
+
+#pin-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: #151a22;
+  border: 1px solid #252b38;
+}
+
+/* Scrollbar styling (for WebKit browsers) */
+#pin-list::-webkit-scrollbar {
+  width: 8px;
+}
+#pin-list::-webkit-scrollbar-track {
+  background: #11141b;
+}
+#pin-list::-webkit-scrollbar-thumb {
+  background: #283041;
+  border-radius: 4px;
+}
+
+/* Group header (category group) */
+.pin-group-header {
+  padding: 6px 8px;
+  border-bottom: 1px solid #202634;
+  background: #10141a;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.pin-group-header .group-arrow {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #9ca3af;
+  border-bottom: 2px solid #9ca3af;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease-out;
+  margin-left: 2px;
+}
+
+.pin-group-header.collapsed .group-arrow {
+  transform: rotate(-45deg);
+}
+
+.pin-group-header .group-label {
+  flex: 1;
+  color: #e5e7eb;
+}
+
+.pin-group-header .group-count {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Pin item */
+
+.pin-item {
+  padding: 8px 8px 7px 8px;
+  border-bottom: 1px solid #202634;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pin-item:last-child {
+  border-bottom: none;
+}
+
+.pin-item:hover {
+  background: #1b2230;
+}
+
+.pin-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pin-name-input {
+  flex: 1 1 120px;
+  max-width: 140px;
+  font-size: 13px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid #31384a;
+  background: #10141b;
+  color: #e2e8f0;
+}
+
+.pin-name-input:focus {
+  outline: none;
+  border-color: #4b8dff;
+  background: #0e131a;
+}
+
+.pin-category-select {
+  width: 72px;
+  font-size: 11px;
+  padding: 3px 4px;
+  border-radius: 6px;
+  border: 1px solid #31384a;
+  background: #10141b;
+  color: #e2e8f0;
+}
+
+.pin-delete-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+  border: 1px solid #3b4355;
+  background: #202634;
+  color: #f97373;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pin-delete-btn:hover {
+  background: #2a3142;
+}
+
+.pin-coords {
+  font-size: 11px;
+  color: #9ca3af;
+  padding-left: 2px;
+}
+
+.pin-memo {
+  width: 100%;
+  min-height: 38px;
+  max-height: 80px;
+  resize: vertical;
+  padding: 4px 6px;
+  font-size: 11px;
+  border-radius: 6px;
+  border: 1px solid #30384a;
+  background: #0f141c;
+  color: #e5e7eb;
+}
+
+.pin-memo:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: #080c12;
+}
+
+.tip {
+  font-size: 11px;
+  color: #9ca3af;
+  padding: 8px;
+  border-radius: 8px;
+  background: #11141c;
+  border: 1px solid #252b38;
+}
+
+/* Map */
+
+#map-container {
+  position: relative;
+  flex: 1;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+}
+
+/* Hover info overlay */
+
+#hover-info {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 900;
+  background: rgba(13, 17, 23, 0.92);
+  border-radius: 10px;
+  padding: 8px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  min-width: 260px;
+  max-width: 380px;
+}
+
+#hover-info .location-line {
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #e5e7eb;
+}
+
+#hover-info .coord-line {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 3px;
+}
+
+#hover-info .address-line {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Sidebar toggle button (mobile) */
+
+#sidebar-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 950;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: 1px solid #374151;
+  background: rgba(17, 24, 39, 0.8);
+  color: #e5e7eb;
+  cursor: pointer;
+  display: none; /* desktop에서 숨김 */
+}
+
+/* Popup input styling */
+.leaflet-popup-content .popup-pin-name {
+  width: 100%;
+  padding: 4px 6px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  margin-bottom: 4px;
+}
+
+.leaflet-popup-content .popup-pin-name:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* Category-based marker icons (divIcon) */
+
+.pin-marker {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #f9fafb;
+  box-shadow: 0 0 4px rgba(15, 23, 42, 0.8);
+}
+
+.pin-marker.cat-default {
+  background: #3b82f6; /* 파랑 */
+}
+
+.pin-marker.cat-home {
+  background: #22c55e; /* 초록 */
+}
+
+.pin-marker.cat-work {
+  background: #eab308; /* 노랑 */
+}
+
+.pin-marker.cat-travel {
+  background: #f97316; /* 주황 */
+}
+
+.pin-marker.cat-note {
+  background: #a855f7; /* 보라 */
+}
+
+.pin-marker.cat-other {
+  background: #6b7280; /* 회색 */
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  #app {
+    position: relative;
+  }
+
+  #sidebar {
+    position: absolute;
+    left: -100%;
+    top: 0;
+    bottom: 0;
+    width: 78%;
+    max-width: 320px;
+    box-shadow: 8px 0 18px rgba(0, 0, 0, 0.5);
+    transition: left 0.22s ease-out;
+  }
+
+  body.mobile-sidebar-open #sidebar {
+    left: 0;
+  }
+
+  #sidebar-toggle {
+    display: inline-block;
+  }
+
+  #hover-info {
+    left: 10px;
+    right: 10px;
+    max-width: none;
+  }
+}
